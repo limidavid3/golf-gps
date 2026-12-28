@@ -125,6 +125,36 @@ body[data-view=home] .compass,body[data-view=guide] .compass{display:none}
 .fname small{color:var(--mute);font-size:12.5px;line-height:1.5}
 .fname.warn{border-color:#ff8a6b;background:#ff8a6b14}.fname.warn b{font-family:inherit;font-size:15px;color:#ff8a6b}
 .btn.mini{width:auto;align-self:flex-start;margin:2px 0;padding:6px 12px;font-size:13px;text-align:center}
+.prow{display:flex;gap:6px;margin:-2px 0 8px}.prow .planrow{margin:0;flex:1;min-width:0}
+.scorebtn{flex:0 0 auto;min-width:58px;border-radius:12px;border:1px solid var(--acc);background:#e8c5471f;color:var(--acc);font-size:14px;font-weight:700;padding:0 10px}
+.scorebtn.done{background:var(--acc);color:#1b1b1b}
+.scorebtn small{display:block;font-size:10px;font-weight:400;opacity:.8}
+.sc-h{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}.sc-h b{font-size:34px;line-height:1}.sc-h span{color:var(--mute);font-size:14px}
+.step{display:grid;grid-template-columns:1fr 52px 64px 52px;align-items:center;gap:6px;padding:9px 0;border-bottom:1px solid var(--line)}
+.step .sl{font-size:15px}.step .sl small{display:block;color:var(--mute);font-size:11.5px;line-height:1.4}
+.step button{height:48px;border-radius:12px;border:1px solid var(--line);background:#1f3a2b;color:var(--ink);font-size:24px}
+.step .sv{text-align:center;font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+.step.tot .sv{color:var(--acc)}
+.chip{display:inline-block;font-size:11px;border-radius:6px;padding:1px 6px;margin-left:4px;background:#ffffff1a;color:var(--mute);vertical-align:middle}
+.chip.man{background:#ff8a6b33;color:#ffb39e}
+.linkbtn{background:none;border:0;color:var(--acc);font-size:12px;padding:2px 0;text-decoration:underline}
+.vs{margin:10px 0 4px;font-size:15px}.vs b{font-size:18px}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.sgrid .btn{text-align:center;margin:0}
+.sgrid .btn.wide{grid-column:1/-1}
+.card{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px;margin:6px 0 10px}
+.card th{font-size:11px;color:var(--mute);font-weight:600;padding:4px 2px;text-align:center}
+.card td{text-align:center;padding:7px 2px;border-top:1px solid var(--line)}
+.card tr.hr td{cursor:pointer}.card tr.hr.cur td{background:#e8c54714}
+.card tr.sum td{font-weight:800;background:#ffffff0d}
+.card td.tt{font-weight:800;font-size:16px}
+.card td .bd{display:inline-block;min-width:26px;padding:1px 4px;border-radius:13px}
+.sc-m2{background:#3aa0ff;color:#fff}.sc-m1{border:1.5px solid #3aa0ff}.sc-p1{border:1.5px solid #ff8a6b;border-radius:4px!important}.sc-p2{background:#ff8a6b;color:#1b1b1b;border-radius:4px!important}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.stats div{background:#ffffff0d;border-radius:10px;padding:8px;text-align:center}
+.stats b{display:block;font-size:22px}.stats small{color:var(--mute);font-size:11px}
+.datesel{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:#0d1f16;color:var(--ink);font-size:15px;margin-bottom:8px}
+.todaysc{display:flex;align-items:center;gap:8px;margin:2px 0 12px;padding:8px 10px;border-radius:10px;background:#ffffff0d;font-size:14px}
+.todaysc span{flex:1}.todaysc .btn{width:auto;margin:0;padding:8px 12px;font-size:14px;text-align:center}
 .leaflet-control-attribution{font-size:9px!important;background:#0006!important;color:#ccc!important}
 .leaflet-control-attribution a{color:#ddd!important}
 </style>
@@ -147,7 +177,7 @@ body[data-view=home] .compass,body[data-view=guide] .compass{display:none}
 <button class="compass" id="btnNorth" title="回到正北" aria-label="地圖回到正北"><svg viewBox="0 0 40 40" id="needle"><path d="M20 5 L26 21 L20 18 L14 21 Z" fill="#e5483b"/><path d="M20 35 L14 19 L20 22 L26 19 Z" fill="#f4f1e6"/></svg><b id="northN">N</b></button>
 
 <div class="dist" id="dist">
-  <button class="planrow" id="planRow" aria-label="打開本洞攻略"></button>
+  <div class="prow"><button class="planrow" id="planRow" aria-label="打開本洞攻略"></button><button class="scorebtn" id="btnScore" aria-label="記錄本洞成績">記分</button></div>
   <div class="row">
     <div class="cell f"><div class="v" id="dF">–</div><div class="l">前緣</div></div>
     <div class="cell main"><div class="v" id="dC">–</div><div class="l" id="lC">果嶺中心（碼）</div></div>
@@ -211,6 +241,7 @@ body[data-view=home] .compass,body[data-view=guide] .compass{display:none}
   <button class="btn" id="mOffline">📥 離線使用<small id="offState">下載球場地圖，沒網路也能看</small></button>
   <button class="btn" id="mLayer">🛰 切換底圖<small id="layerName">目前：國土測繪中心正射影像</small></button>
   <button class="btn" id="mToGuide">📖 切到攻略模式<small>整頁看 18 洞攻略</small></button>
+  <button class="btn" id="mCard">📋 記分卡<small>今天和以前每一回合的成績、推桿、上果嶺、罰桿</small></button>
   <button class="btn" id="mGuide">📝 本洞攻略<small>官方說明、建議打法、我的注意事項</small></button>
   <button class="btn" id="mRound">📋 18 洞總覽<small>每洞配桿和目標桿數</small></button>
   <button class="btn" id="mClubs">🏌 球桿距離表</button>
@@ -233,6 +264,9 @@ body[data-view=home] .compass,body[data-view=guide] .compass{display:none}
 <div class="sheet" id="syncSheet"><div class="in"><h3>☁ 同步</h3><div id="syncBody"></div><button class="btn" onclick="closeAll()">關閉</button></div></div>
 
 <div class="sheet" id="guide"><div class="in" id="guideIn"></div></div>
+
+<div class="sheet" id="scoreSheet"><div class="in" id="scoreIn"></div></div>
+<div class="sheet" id="cardSheet"><div class="in" id="cardIn"></div></div>
 
 <div class="sheet" id="io"><div class="in">
   <h3 id="ioTitle">匯出</h3>
@@ -348,22 +382,34 @@ function load(id=CID){
   if(s.pinDate!==td){s.pins={};s.pinDate=td;}   // 旗位只當天有效
   if(!s.notes)s.notes={};
   if(!s.ov)s.ov={};if(!s.pt)s.pt={};if(!s.pins)s.pins={};
+  if(!s.rounds)s.rounds={};   // 成績：{日期:{洞:{t總桿,on上果嶺第幾桿,pt推桿,pen罰桿,m總桿手動}}}
   delete s.clubs;
   return s;
 }
 // ---- 儲存＋同步用的修改時間（每洞的點位、筆記、自選桿、推桿、旗位、球桿表各自記時間）----
 const SYNC_KEYS=(()=>{const k=['bag'];for(let i=1;i<=18;i++)k.push('h:'+i,'n:'+i,'o:'+i,'p:'+i,'pin:'+i);return k;})();
-function kGet(k,st=state){const[t,n]=k.split(':');return t==='bag'?st.bag:t==='h'?st.holes[n]:t==='n'?st.notes[n]:t==='o'?st.ov[n]:t==='p'?st.pt[n]:st.pins[n];}
-function kSet(k,v,st=state){const[t,n]=k.split(':');
+// 成績的同步單位：s:日期:洞
+function kGet(k,st=state){if(k.startsWith('s:')){const[,d,n]=k.split(':');return st.rounds&&st.rounds[d]?st.rounds[d][n]:undefined;}
+  const[t,n]=k.split(':');return t==='bag'?st.bag:t==='h'?st.holes[n]:t==='n'?st.notes[n]:t==='o'?st.ov[n]:t==='p'?st.pt[n]:st.pins[n];}
+function kSet(k,v,st=state){
+  if(k.startsWith('s:')){const[,d,n]=k.split(':');if(!st.rounds)st.rounds={};
+    if(v===undefined||v===null){if(st.rounds[d]){delete st.rounds[d][n];if(!Object.keys(st.rounds[d]).length)delete st.rounds[d];}}
+    else (st.rounds[d]||(st.rounds[d]={}))[n]=v;
+    return;}
+  const[t,n]=k.split(':');
   if(t==='bag'){if(v)st.bag=v;return;}
   const obj=t==='h'?st.holes:t==='n'?st.notes:t==='o'?st.ov:t==='p'?st.pt:st.pins;
   if(v===undefined||v===null)(t==='h'?obj[n]={}:delete obj[n]);else obj[n]=v;}
 const isEmpty=v=>v==null||v===''||(Array.isArray(v)?!v.length:typeof v==='object'&&!Object.keys(v).length);
 const sig=(k,st=state)=>JSON.stringify(kGet(k,st)??null);
 let snap={};
+const scoreKeys=st=>Object.keys(st.rounds||{}).flatMap(d=>Object.keys(st.rounds[d]||{}).map(n=>'s:'+d+':'+n));
+const sKeysIn=o=>Object.keys(o||{}).filter(k=>k.startsWith('s:'));
+// 這個球場要比對的所有項目：固定項目＋成績（含已刪除但有時間紀錄的）
+function keysOf(st,base,rc){return [...new Set([...base,...scoreKeys(st),...sKeysIn(st._t),...(rc?sKeysIn(rc._t):[])])];}
 function initStamps(st=state,sn=snap){
   if(!st._t)st._t={};
-  for(const k of SYNC_KEYS){if(st._t[k]==null)st._t[k]=isEmpty(kGet(k,st))?0:1;if(sn)sn[k]=sig(k,st);}
+  for(const k of [...SYNC_KEYS,...scoreKeys(st)]){if(st._t[k]==null)st._t[k]=isEmpty(kGet(k,st))?0:1;if(sn)sn[k]=sig(k,st);}
 }
 function writeShared(){
   shared.bag=state.bag;shared.layer=state.layer;shared.tbag=(state._t||{}).bag||0;shared.lastCourse=CID;
@@ -377,7 +423,7 @@ function writeLocal(){writeCourse(CID,state);writeShared();}
 function save(){
   if(!state._t)initStamps();
   let changed=false;const now=Date.now();
-  for(const k of SYNC_KEYS){const g=sig(k);if(g!==snap[k]){snap[k]=g;state._t[k]=now;changed=true;}}
+  for(const k of new Set([...keysOf(state,SYNC_KEYS),...sKeysIn(snap)])){const g=sig(k);if(g!==(snap[k]??'null')){snap[k]=g;state._t[k]=now;changed=true;}}
   writeLocal();
   if(changed&&typeof schedulePush==='function')schedulePush();
 }
@@ -516,6 +562,7 @@ function origin(){ // 有 GPS 用 GPS；離球場太遠就用發球台
 let tapPt=null,lastYc=null;
 function shotsText(sh){return sh.map(x=>x.name+(x.how?'<small>'+x.how+'</small>':'')).join(' <i>›</i> ')}
 function renderPlanRow(){
+  if(window.__scoreReady)scoreBtn();
   const p=currentPlan(lastYc);
   const tgt=p.shots.length+nPutts(state.cur,p.shots);
   $('planRow').innerHTML=`<span class="pl">${p.live?'從這裡':'攻略'}</span><span class="ps">${shotsText(p.shots)||'–'}</span><span class="pt">${p.live?'':'目標 '+tgt}</span><span class="pa">›</span>`;
@@ -697,6 +744,7 @@ function renderHole(el,mode){
     ${p.live?`<div class="lab">從現在位置（${p.start} 碼）・點球桿可以換${mineL?' <button class="reset" data-a="resetL">回到建議</button>':''}</div><ol class="shots">${shotList(p.shots,h,'live')}</ol>`:''}
     <div class="lab">${p.live?'原本的打法（'+C.tee+'）':'打法（'+C.tee+'）'}・點球桿可以換，後面會重算${mineT?' <button class="reset" data-a="resetT">回到建議</button>':''}</div>
     <ol class="shots">${shotList(tee,h,'tee')}</ol>
+    ${(()=>{const r=getRec(today(),h.n);return `<div class="todaysc"><span>${r?`今天：<b>${recTotal(r)} 桿</b>（${sgn(recTotal(r)-h.par)}）・第 ${r.on} 桿上果嶺・推 ${r.pt}${r.pen?`・罰 ${r.pen}`:''}`:'今天還沒記這洞'}</span><button class="btn ${r?'':'pri'}" data-a="score">${r?'修改':'記分'}</button></div>`})()}
     ${h.hy||h.drv?`<p class="txt ${long?'ok':''}"><span class="lab">長桿</span>${h.drv||h.hy} ${long?'這洞用長桿可以少一桿。':'但換長桿也不會少桿，維持原本打法比較穩。'}</p>`:''}
     ${h.tip?`<p class="txt"><span class="lab">說明</span>${h.tip}</p>`:''}
     ${C.note?`<p class="txt"><span class="lab">全場</span>${C.note}</p>`:''}
@@ -718,6 +766,8 @@ function renderHole(el,mode){
     if(a==='prev'||a==='next'){go(state.cur+(a==='prev'?-1:1));renderHole(el,mode);el.scrollTop=0;($('gv').scrollTop=0);}
     else if(a==='map'){if(mode==='page')enterMap();else closeAll();}
     else if(a==='round')renderRound(el,'page');
+    else if(a==='score'){const back=mode==='page'?()=>renderHole(el,mode):()=>{renderHole(el,mode);open('guide');};openScore(today(),h.n,back);}
+    else if(a==='card'){openCard(today());}
     else if(a==='resetT'){delete state.ov[h.n];save();rerender();}
     else if(a==='resetL'){delete liveOv[h.n];rerender();}
   });
@@ -726,8 +776,9 @@ function renderRound(el,mode){
   let tot=0,par=0;
   const rows=HOLES.map(h=>{const sh=teePlan(h);const t=sh.length+nPutts(h.n,sh);tot+=t;par+=h.par;
     return `<button class="rrow${h.n===state.cur?' cur':''}" data-n="${h.n}"><b>${h.n}</b><span>P${h.par}・${h.y}</span><span class="rs">${state.ov[h.n]&&state.ov[h.n].length?'✎ ':''}${sh.map(x=>x.name).join(' › ')}</span><b class="rt">${t}</b></button>`}).join('');
-  el.innerHTML=`<div class="gh"><span class="gm">18 洞總覽・標準桿 ${par}<br><small>點任一洞看攻略</small></span><span class="gt"><small>目標</small>${tot}</span></div><div class="round">${rows}</div>${mode==='sheet'?'<button class="btn pri" data-x="close">關閉</button>':''}`;
+  el.innerHTML=`<div class="gh"><span class="gm">18 洞總覽・標準桿 ${par}<br><small>點任一洞看攻略</small></span><span class="gt"><small>目標</small>${tot}</span></div><button class="btn" data-x="card">📋 記分卡${(()=>{const s=roundStats(today());return s.n?`<small>今天已記 ${s.n} 洞・${s.tot} 桿（${sgn(s.tot-s.par)}）</small>`:'<small>今天還沒有成績</small>'})()}</button><div class="round">${rows}</div>${mode==='sheet'?'<button class="btn pri" data-x="close">關閉</button>':''}`;
   const c=el.querySelector('[data-x=close]');if(c)c.onclick=closeAll;
+  const cb=el.querySelector('[data-x=card]');if(cb)cb.onclick=()=>openCard(today());
   el.querySelectorAll('.rrow').forEach(b=>b.onclick=()=>{go(+b.dataset.n);if(mode==='sheet')closeAll();else{renderHole(el,'page');($('gv').scrollTop=0);}});
 }
 function openGuide(){renderHole($('guideIn'),'sheet');open('guide');$('guideIn').scrollTop=0;}
@@ -786,10 +837,10 @@ $('gvMap').onclick=enterMap;
 $('mToGuide').onclick=enterGuide;
 
 function ioHint(html){$('ioHint').innerHTML=html||'';const b=$('ioHint').querySelector('[data-copyname]');if(b)b.onclick=()=>navigator.clipboard.writeText(b.dataset.copyname).then(()=>toast('已複製檔名'),()=>toast('請手動輸入檔名'));}
-$('mExport').onclick=()=>{ioHint(`<div class="fname warn"><b>⚠ 這是你自己的備份，不要上傳到 GitHub</b><small>裡面有你的筆記和球桿距離。要分享點位給別人，請用「🔗 產生分享用球場檔」。</small></div>`);$('ioTitle').textContent='匯出'+C.short+'資料';$('ioText').value=JSON.stringify({course:CID,holes:state.holes,bag:state.bag,notes:state.notes,ov:state.ov,pt:state.pt});$('ioCopy').style.display='block';$('ioOk').textContent='完成';$('ioOk').onclick=closeAll;open('io');};
+$('mExport').onclick=()=>{ioHint(`<div class="fname warn"><b>⚠ 這是你自己的備份，不要上傳到 GitHub</b><small>裡面有你的筆記和球桿距離。要分享點位給別人，請用「🔗 產生分享用球場檔」。</small></div>`);$('ioTitle').textContent='匯出'+C.short+'資料';$('ioText').value=JSON.stringify({course:CID,holes:state.holes,bag:state.bag,notes:state.notes,ov:state.ov,pt:state.pt,rounds:state.rounds});$('ioCopy').style.display='block';$('ioOk').textContent='完成';$('ioOk').onclick=closeAll;open('io');};
 $('ioCopy').onclick=()=>{navigator.clipboard.writeText($('ioText').value).then(()=>toast('已複製'),()=>{$('ioText').select();toast('請長按全選複製');});};
 $('mImport').onclick=()=>{ioHint('');$('ioTitle').textContent='貼上球場資料 JSON';$('ioText').value='';$('ioCopy').style.display='none';$('ioOk').textContent='匯入';
-  $('ioOk').onclick=()=>{try{const d=JSON.parse($('ioText').value);if(!d.holes)throw 0;if(d.course&&COURSE_DATA[d.course]&&d.course!==CID&&!confirm('這是'+COURSE_DATA[d.course].short+'的資料，要匯入到目前的'+C.short+'嗎？'))return;state.holes=d.holes;if(d.bag)state.bag=d.bag;if(d.notes)state.notes=d.notes;if(d.ov)state.ov=d.ov;if(d.pt)state.pt=d.pt;save();closeAll();update();frame();toast('匯入完成');}catch(e){toast('格式不對');}};open('io');};
+  $('ioOk').onclick=()=>{try{const d=JSON.parse($('ioText').value);if(!d.holes)throw 0;if(d.course&&COURSE_DATA[d.course]&&d.course!==CID&&!confirm('這是'+COURSE_DATA[d.course].short+'的資料，要匯入到目前的'+C.short+'嗎？'))return;state.holes=d.holes;if(d.bag)state.bag=d.bag;if(d.notes)state.notes=d.notes;if(d.rounds)state.rounds=d.rounds;if(d.ov)state.ov=d.ov;if(d.pt)state.pt=d.pt;save();closeAll();update();frame();toast('匯入完成');}catch(e){toast('格式不對');}};open('io');};
 
 // 長按螢幕 = 設旗位（快捷）
 map.on('contextmenu',e=>{if(setting||pinMode)return;state.pins[state.cur]=[+e.latlng.lat.toFixed(7),+e.latlng.lng.toFixed(7)];save();update();startPin();});
@@ -810,7 +861,7 @@ async function gh(path,opt={}){
 // 同步檔 v2：{bag:{t,d}, courses:{球場id:{pinDate,_t,d}}}；舊版 v1 只有霧峰
 const COURSE_KEYS=SYNC_KEYS.filter(k=>k!=='bag');
 function courseState(id){if(id===CID)return state;const st=load(id);initStamps(st,null);return st;}
-function coursePart(st){const o={pinDate:st.pinDate,_t:{},d:{}};for(const k of COURSE_KEYS){o._t[k]=st._t[k]||0;const v=kGet(k,st);if(!isEmpty(v))o.d[k]=v;}return o;}
+function coursePart(st){const o={pinDate:st.pinDate,_t:{},d:{}};for(const k of keysOf(st,COURSE_KEYS)){o._t[k]=st._t[k]||0;const v=kGet(k,st);if(!isEmpty(v))o.d[k]=v;}return o;}
 function payload(){
   const o={v:2,app:'golf-gps',bag:{t:state._t.bag||0,d:state.bag},courses:{}};
   for(const id in COURSE_DATA)o.courses[id]=coursePart(courseState(id));
@@ -829,7 +880,7 @@ function normRemote(rem){
 // 每一項取比較新的；時間一樣時，有資料的贏過空的
 function mergeKeys(st,rc,sn){
   let changed=false;const td=new Date().toLocaleDateString('sv');
-  for(const k of COURSE_KEYS){
+  for(const k of keysOf(st,COURSE_KEYS,rc)){
     if(k.startsWith('pin:')&&rc.pinDate!==td)continue;
     const rt=(rc._t||{})[k]||0,lt=st._t[k]||0,rv=rc.d?rc.d[k]:undefined;
     if(rt>lt||(rt===lt&&isEmpty(kGet(k,st))&&!isEmpty(rv))){
@@ -855,7 +906,7 @@ function needPush(raw){
   const rem=normRemote(raw);if(!rem||raw.v!==2)return true;
   if((state._t.bag||0)>((rem.bag||{}).t||0))return true;
   for(const id in COURSE_DATA){const st=courseState(id),rc=rem.courses[id]||{_t:{}};
-    if(COURSE_KEYS.some(k=>(st._t[k]||0)>((rc._t||{})[k]||0)))return true;}
+    if(keysOf(st,COURSE_KEYS,rc).some(k=>(st._t[k]||0)>((rc._t||{})[k]||0)))return true;}
   return false;
 }
 async function findOrCreateGist(){
@@ -1058,6 +1109,113 @@ function compassUpdate(){const b=map.getBearing();$('needle').style.transform='r
 map.on('rotate',compassUpdate);
 $('btnNorth').onclick=()=>{map.setBearing(0);compassUpdate();toast('正北朝上・按 ◎ 回到朝向果嶺',1600);};
 compassUpdate();
+
+// ---- 記分：每洞 總桿／第幾桿上果嶺（含罰桿）／推桿／罰桿；一天一回合 ----
+const today=()=>new Date().toLocaleDateString('sv');
+const getRec=(d,n)=>state.rounds&&state.rounds[d]?state.rounds[d][n]:null;
+const recTotal=r=>r?(r.m&&r.t?r.t:(r.on||0)+(r.pt||0)):null;
+function diffName(d){return d<=-3?'信天翁':d===-2?'老鷹':d===-1?'博蒂':d===0?'平標準桿':d===1?'柏忌':d===2?'雙柏忌':'+'+d;}
+const sgn=d=>d>0?'+'+d:d===0?'E':String(d);
+function scoreBtn(){
+  const b=$('btnScore');if(!b)return;
+  const r=getRec(today(),state.cur),h=HI(state.cur);
+  if(r){const t=recTotal(r);b.classList.add('done');b.innerHTML=`${t}<small>${sgn(t-h.par)}</small>`;}
+  else{b.classList.remove('done');b.textContent='記分';}
+}
+let scDraft=null,scBack=null;
+function openScore(d,n,back){
+  const h=HI(n),r=getRec(d,n);
+  const planOn=Math.max(1,teePlan(h).length);
+  scDraft=r?Object.assign({},r):{on:planOn,pt:2,pen:0,m:false};
+  scDraft.d=d;scDraft.n=n;scBack=back||null;
+  renderScore();
+  closeAll();$('scoreSheet').style.display='flex';$('scoreIn').scrollTop=0;
+}
+function renderScore(){
+  const x=scDraft,h=HI(x.n),auto=(x.on||0)+(x.pt||0),t=x.m?x.t:auto,dpar=t-h.par;
+  const isToday=x.d===today(),had=!!getRec(x.d,x.n);
+  const row=(k,label,sub,v)=>`<div class="step"><div class="sl">${label}${sub?`<small>${sub}</small>`:''}</div><button data-k="${k}" data-v="-1" aria-label="${label}減一">−</button><div class="sv">${v}</div><button data-k="${k}" data-v="1" aria-label="${label}加一">＋</button></div>`;
+  $('scoreIn').innerHTML=`
+    <div class="sc-h"><b>第 ${x.n} 洞</b><span>PAR ${h.par}・${h.y} 碼・${isToday?'今天':x.d}・${C.short}</span></div>
+    ${row('on','第幾桿上果嶺','罰桿也算在內；從果嶺外直接進洞，填進洞那一桿、推桿填 0',x.on)}
+    ${row('pt','推桿','',x.pt)}
+    ${row('pen','罰桿','OB、下水、不可打等加罰的桿數',x.pen)}
+    <div class="step tot"><div class="sl">總桿數${x.m?'<span class="chip man">手動</span>':'<span class="chip">自動＝上果嶺＋推桿</span>'}${x.m?'<br><button class="linkbtn" data-x="auto">改回自動計算</button>':''}</div><button data-k="t" data-v="-1" aria-label="總桿減一">−</button><div class="sv">${t}</div><button data-k="t" data-v="1" aria-label="總桿加一">＋</button></div>
+    <div class="vs"><b>${sgn(dpar)}</b>　${t===1?'一桿進洞 🎉':diffName(dpar)}${x.on<=h.par-2?'・標準桿上果嶺 ✓':''}</div>
+    <div class="sgrid">
+      ${x.n<18?`<button class="btn pri wide" data-x="next">儲存，下一洞 ›</button>`:''}
+      <button class="btn ${x.n<18?'':'pri'}" data-x="save">儲存</button>
+      <button class="btn" data-x="cancel">取消</button>
+      ${had?`<button class="btn" data-x="clear">清除這洞成績</button>`:''}
+      <button class="btn" data-x="card">📋 記分卡</button>
+    </div>`;
+  $('scoreIn').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.k,v=+b.dataset.v;
+    if(k==='t'){x.m=true;x.t=Math.max(1,(x.m&&x.t?x.t:auto)+v);if(x.t===auto)x.m=false;}
+    else{const min=k==='on'?1:0;x[k]=Math.min(20,Math.max(min,(x[k]||0)+v));
+      if(k==='pen'&&v>0)x.on=Math.max(x.on,x.pen+1);}
+    renderScore();
+  });
+  $('scoreIn').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{
+    const a=b.dataset.x;
+    if(a==='auto'){x.m=false;delete x.t;renderScore();return;}
+    if(a==='save'||a==='next'){
+      const rec={on:x.on,pt:x.pt,pen:x.pen,t:x.m?x.t:auto};if(x.m)rec.m=true;
+      if(!state.rounds[x.d])state.rounds[x.d]={};
+      state.rounds[x.d][x.n]=rec;save();update();
+      toast(`第 ${x.n} 洞 ${rec.t} 桿（${sgn(rec.t-h.par)}）已記下`);
+      if(a==='next'){if(x.d===today()&&state.cur===x.n)go(x.n+1);openScore(x.d,x.n+1,scBack);return;}
+    }
+    if(a==='clear'){if(!confirm('清除第 '+x.n+' 洞的成績？'))return;kSet('s:'+x.d+':'+x.n,undefined);save();update();}
+    if(a==='card'){openCard(x.d);return;}
+    closeAll();if(scBack)scBack();
+  });
+}
+function roundStats(d){
+  const R=(state.rounds||{})[d]||{};let n=0,tot=0,par=0,pt=0,pen=0,gir=0,tgt=0;
+  for(const h of HOLES){const r=R[h.n];if(!r)continue;n++;const t=recTotal(r);tot+=t;par+=h.par;pt+=r.pt||0;pen+=r.pen||0;if(r.on<=h.par-2)gir++;const sh=teePlan(h);tgt+=sh.length+nPutts(h.n,sh);}
+  return{n,tot,par,pt,pen,gir,tgt};
+}
+function openCard(d){
+  const dates=[...new Set([today(),...Object.keys(state.rounds||{})])].sort().reverse();
+  d=d||today();
+  const R=(state.rounds||{})[d]||{},st=roundStats(d);
+  const cell=(h)=>{const r=R[h.n];if(!r)return`<td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>`;const t=recTotal(r),df=t-h.par;
+    const cls=df<=-2?'sc-m2':df===-1?'sc-m1':df===1?'sc-p1':df>=2?'sc-p2':'';
+    return `<td class="tt"><span class="bd ${cls}">${t}</span></td><td>${r.on}${r.on<=h.par-2?'✓':''}</td><td>${r.pt}</td><td>${r.pen||''}</td><td>${sgn(df)}</td>`;};
+  const sum=(label,hs)=>{let t=0,p=0,on=0,pt=0,pen=0,k=0;for(const h of hs){const r=R[h.n];p+=h.par;if(r){k++;t+=recTotal(r);pt+=r.pt||0;pen+=r.pen||0;}}
+    const pp=hs.filter(h=>R[h.n]).reduce((a,h)=>a+h.par,0);
+    return `<tr class="sum"><td>${label}</td><td>${p}</td><td>${k?t:'–'}</td><td></td><td>${k?pt:'–'}</td><td>${k&&pen?pen:''}</td><td>${k?sgn(t-pp):'–'}</td></tr>`;};
+  const rows=hs=>hs.map(h=>`<tr class="hr${d===today()&&h.n===state.cur?' cur':''}" data-n="${h.n}"><td>${h.n}</td><td>${h.par}</td>${cell(h)}</tr>`).join('');
+  const F=HOLES.slice(0,9),B=HOLES.slice(9);
+  $('cardIn').innerHTML=`
+    <h3>📋 ${C.short} 記分卡</h3>
+    <select class="datesel" id="cardDate">${dates.map(x=>`<option value="${x}"${x===d?' selected':''}>${x===today()?x+'（今天）':x}${(state.rounds||{})[x]?'・'+Object.keys(state.rounds[x]).length+' 洞':''}</option>`).join('')}</select>
+    ${st.n?`<div class="stats">
+      <div><b>${st.tot}</b><small>總桿（${sgn(st.tot-st.par)}）</small></div>
+      <div><b>${st.pt}</b><small>推桿・平均 ${(st.pt/st.n).toFixed(1)}</small></div>
+      <div><b>${st.gir}/${st.n}</b><small>標準桿上果嶺</small></div>
+      <div><b>${st.pen}</b><small>罰桿</small></div>
+      <div><b>${st.n}</b><small>已記洞數</small></div>
+      <div><b>${sgn(st.tot-st.tgt)}</b><small>比攻略目標 ${st.tgt}</small></div>
+    </div>`:`<p class="note">這一天還沒有成績。點任一洞開始記分。</p>`}
+    <table class="card"><thead><tr><th>洞</th><th>標</th><th>總桿</th><th>上果嶺</th><th>推桿</th><th>罰</th><th>±</th></tr></thead>
+      <tbody>${rows(F)}${sum('前九',F)}${rows(B)}${sum('後九',B)}${sum('合計',HOLES)}</tbody></table>
+    <p class="note">點任一洞可以記分或修改。✓＝標準桿上果嶺（三桿洞 1 桿、四桿洞 2 桿、五桿洞 3 桿內上果嶺）。</p>
+    ${st.n?`<button class="btn" data-x="del">刪除這一天的成績</button>`:''}
+    <button class="btn pri" data-x="close">關閉</button>`;
+  $('cardDate').onchange=e=>openCard(e.target.value);
+  $('cardIn').querySelectorAll('tr.hr').forEach(tr=>tr.onclick=()=>openScore(d,+tr.dataset.n,()=>openCard(d)));
+  $('cardIn').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{
+    if(b.dataset.x==='close'){closeAll();return;}
+    if(!confirm('刪除 '+d+' '+C.short+' 的全部成績？'))return;
+    for(let i=1;i<=18;i++)kSet('s:'+d+':'+i,undefined);save();update();openCard(d);toast('已刪除');
+  });
+  closeAll();$('cardSheet').style.display='flex';$('cardIn').scrollTop=0;
+}
+$('btnScore').onclick=()=>openScore(today(),state.cur,null);
+window.__scoreReady=true;
+$('mCard').onclick=()=>openCard(today());
 courseTexts();update();renderHome();showView('home');
 </script>
 </body>
